@@ -1,0 +1,1910 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-book="expense">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ef4d4d">
+<meta name="color-scheme" content="light">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="我的账本">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="description" content="个人记账。店铺支出和日常开销分开记，数据只在这台设备上。">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; font-src data:; manifest-src data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>我的账本</title>
+<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAYAAAA9zQYyAAACs0lEQVR42u3coVEDURSG0VcDVSDRlJASsGkpJdERLiY4TFyyYe5+e/6ZrwDuOxOB2LXMzMzMzMzMzMzMzOxvb5fzTf8XccACDzEYcEMsuEEW2CALbJiVQ+0RlYHt4ZRB7cGUQe2hlEHtgZRB7WGUQe1BlEHtIZRB7QGUQu34yoB2eGVQO7hSqB1bGdAOrRRqR1YGtAMrhdpxBbQ0EbTDKoXaUQW0NBH0xD/wdv3Ri8uiBhpooIEGGmiggQZaQAMtoIEGGmiggR4Feuo/2oE7HuhNUAMNNNBAAw000EAD/XDfXydogQYaaKCBBhpooIEGGmiggRbQQAMNNNBAAw000EADDTTQAhpooIEGGmiggQYaaKCBBlpAAw000EADDTTQQAMNNNBAC2iggQYaaKCBBhpooJ8E/f7xufuABtovNNBAAw000EADDTTQQAMNNNBAAw000EADDTTQQAMNNNBAAw000EADDTTQQAMNNNBAC2iggQYaaKCBBhpooIEGGmgBDTTQQAMNNNBAAw2073L4LgfQAhpooIEGGmiggQYaaKCBBlpAAw000EADDTTQQAMNNNBAAw000EADDTTQQAMNNNBAAw000EADDTTQQAMNNNBAAw000EADDTTQQAMNNNBA+y6H73IA7VcYaKCBBhpooIEGGmiggQYaaAENNNBAAw000EADDTTQQAMtoIEGGmiggQYaaKCBBhro/aAG+nig11YrghbQQAMNNNBAAw000EALaKAFNNBA7xz0RNTAHQv02npAAw000EBPBT0NNXDHAb1eNaCBBlqaChpqpTADrRxoqJXCDLRyoKFWCjPUymEGWjnQUCuFGWrlMEOtHGaolcMMtXKYoVYOM9TKYYZaOcxgKwcZaiUxgw1yfh4bZLgFMdyCGHgBa2ZmZmZmZmZmZmZ2t19k1Zbny7YKBAAAAABJRU5ErkJggg==">
+<link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAYAAAA9zQYyAAACs0lEQVR42u3coVEDURSG0VcDVSDRlJASsGkpJdERLiY4TFyyYe5+e/6ZrwDuOxOB2LXMzMzMzMzMzMzMzOxvb5fzTf8XccACDzEYcEMsuEEW2CALbJiVQ+0RlYHt4ZRB7cGUQe2hlEHtgZRB7WGUQe1BlEHtIZRB7QGUQu34yoB2eGVQO7hSqB1bGdAOrRRqR1YGtAMrhdpxBbQ0EbTDKoXaUQW0NBH0xD/wdv3Ri8uiBhpooIEGGmiggQZaQAMtoIEGGmiggR4Feuo/2oE7HuhNUAMNNNBAAw000EAD/XDfXydogQYaaKCBBhpooIEGGmiggRbQQAMNNNBAAw000EADDTTQAhpooIEGGmiggQYaaKCBBlpAAw000EADDTTQQAMNNNBAC2iggQYaaKCBBhpooJ8E/f7xufuABtovNNBAAw000EADDTTQQAMNNNBAAw000EADDTTQQAMNNNBAAw000EADDTTQQAMNNNBAC2iggQYaaKCBBhpooIEGGmgBDTTQQAMNNNBAAw2073L4LgfQAhpooIEGGmiggQYaaKCBBlpAAw000EADDTTQQAMNNNBAAw000EADDTTQQAMNNNBAAw000EADDTTQQAMNNNBAAw000EADDTTQQAMNNNBA+y6H73IA7VcYaKCBBhpooIEGGmiggQYaaAENNNBAAw000EADDTTQQAMtoIEGGmiggQYaaKCBBhro/aAG+nig11YrghbQQAMNNNBAAw000EALaKAFNNBA7xz0RNTAHQv02npAAw000EBPBT0NNXDHAb1eNaCBBlqaChpqpTADrRxoqJXCDLRyoKFWCjPUymEGWjnQUCuFGWrlMEOtHGaolcMMtXKYoVYOM9TKYYZaOcxgKwcZaiUxgw1yfh4bZLgFMdyCGHgBa2ZmZmZmZmZmZmZ2t19k1Zbny7YKBAAAAABJRU5ErkJggg==">
+<link rel="manifest" href="data:application/manifest+json;charset=utf-8,%7B%22name%22%3A%22%E6%88%91%E7%9A%84%E8%B4%A6%E6%9C%AC%22%2C%22short_name%22%3A%22%E6%88%91%E7%9A%84%E8%B4%A6%E6%9C%AC%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23f3f4f7%22%2C%22theme_color%22%3A%22%23129463%22%7D">
+<script>
+try {
+  var rawTheme = localStorage.getItem("我的账本.v2") || localStorage.getItem("我的账本.v1");
+  if (rawTheme) {
+    var themeData = JSON.parse(rawTheme);
+    if (themeData && (themeData.active === "日常开销" || themeData.active === "店铺支出")) {
+      document.documentElement.setAttribute("data-book", "expense");
+      var themeMeta = document.querySelector('meta[name="theme-color"]');
+      if (themeMeta) themeMeta.setAttribute("content", "#ef4d4d");
+    }
+  }
+} catch (error) {}
+</script>
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #f3f4f7;
+    --card: #fff;
+    --ink: #1b1e26;
+    --muted: #8a909b;
+    --line: #eceef3;
+    --key-well: #e7e9ee;
+    --accent: #129463;
+    --danger: #e23b3b;
+    --shadow: 0 1px 2px rgba(22, 24, 32, 0.05);
+  }
+  html[data-book="income"] { --accent: #129463; }
+  html[data-book="expense"] { --accent: #ef4d4d; }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; touch-action: manipulation; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", "Heiti SC", sans-serif;
+    font-size: 16px;
+    line-height: 1.45;
+  }
+  button, input { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  h1, h2, p { margin: 0; }
+  :focus { outline: none; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .app { min-height: 100dvh; display: flex; flex-direction: column; }
+  .bookbar { flex: none; position: relative; z-index: 30; background: var(--bg); padding: calc(8px + env(safe-area-inset-top)) 16px 8px; }
+  .workspace { flex: 1; min-height: 0; position: relative; }
+  .stage { padding: 8px 16px calc(92px + env(safe-area-inset-bottom)); }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  h1 { font-size: 20px; letter-spacing: 0.04em; }
+  .top-actions { display: flex; gap: 8px; }
+  .top-actions button, .text-btn {
+    min-height: 36px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 999px;
+    background: #fff;
+    color: var(--ink);
+    box-shadow: var(--shadow);
+  }
+  .books {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    margin-top: 12px;
+    padding: 3px;
+    background: #e6e8ee;
+    border-radius: 12px;
+  }
+  .books button {
+    min-height: 40px;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: #5c6370;
+    font-weight: 650;
+    font-weight: 600;
+  }
+  .books button[aria-selected="true"] {
+    background: #fff;
+    color: var(--accent);
+    font-weight: 700;
+    box-shadow: 0 1px 2px rgba(20, 24, 32, 0.08);
+  }
+  .summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 12px;
+    padding: 16px 2px 14px;
+  }
+  .month-nav { display: flex; align-items: center; gap: 4px; }
+  .month-nav button {
+    width: 32px;
+    height: 32px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--ink);
+    font-size: 20px;
+  }
+  #month-name { font-weight: 700; min-width: 6.5em; text-align: center; }
+  .caption { color: var(--muted); font-size: 13px; margin-top: 2px; }
+  .totals { text-align: right; }
+  #month-total {
+    font-size: 30px;
+    font-weight: 760;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums;
+    color: var(--accent);
+    line-height: 1.1;
+  }
+  #all-total { margin-top: 2px; color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+  .day {
+    background: var(--card);
+    border-radius: 14px;
+    margin-bottom: 12px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  .day-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 14px;
+    background: #fafbfc;
+    color: #66707f;
+    font-size: 13px;
+  }
+  .day-sum { font-variant-numeric: tabular-nums; color: var(--accent); font-weight: 650; font-weight: 600; white-space: nowrap; }
+  .bill {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 12px 14px;
+    border: 0;
+    border-top: 1px solid var(--line);
+    background: #fff;
+    text-align: left;
+  }
+  .bill-icon, .cat-icon, .mini-icon {
+    display: grid;
+    place-items: center;
+    flex: none;
+    border-radius: 14px;
+  }
+  .bill-icon, .mini-icon { width: 40px; height: 40px; }
+  .bill-icon svg, .cat-icon svg, .mini-icon svg { display: block; }
+  .bill-main { flex: 1; min-width: 0; }
+  .bill-cat { display: block; font-weight: 650; font-weight: 600; }
+  .bill-note {
+    display: block;
+    margin-top: 2px;
+    color: var(--muted);
+    font-size: 13px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .bill-amt {
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--accent);
+    white-space: nowrap;
+  }
+  .empty {
+    padding: 28px 8px;
+    color: var(--muted);
+    text-align: center;
+  }
+  .foot-note { margin-top: 8px; color: var(--muted); font-size: 12px; line-height: 1.5; }
+  .dock {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 5;
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+    background: #fff;
+    border-top: 1px solid var(--line);
+  }
+  #open-entry {
+    width: 100%;
+    height: 48px;
+    border: 0;
+    border-radius: 12px;
+    background: var(--accent);
+    color: #fff;
+    font-size: 17px;
+    font-weight: 700;
+  }
+  #composer {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    top: 96px;
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+  }
+  #composer.is-typing-note .keys { display: none; }
+  #composer[hidden] { display: none !important; }
+  .composer-top {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: calc(8px + env(safe-area-inset-top)) 10px 8px 6px;
+    border-bottom: 1px solid var(--line);
+  }
+  #composer-back {
+    min-width: 44px;
+    height: 36px;
+    border: 0;
+    background: transparent;
+    color: var(--accent);
+    font-size: 15px;
+    font-weight: 650;
+    padding: 0 6px;
+  }
+  #composer-title { flex: 1; font-size: 16px; font-weight: 700; }
+  #date-button {
+    border: 0;
+    background: #f3f4f7;
+    border-radius: 999px;
+    min-height: 36px;
+    padding: 0 12px;
+    font-size: 14px;
+  }
+  .composer-body { flex: 1 1 auto; overflow: hidden; padding: 8px 12px 4px; min-height: 0; display: flex; flex-direction: column; }
+  .amount-cat { color: var(--muted); font-size: 12px; min-height: 16px; }
+  .amount-row { display: flex; align-items: baseline; gap: 2px; }
+  .yen { font-size: 18px; font-weight: 700; }
+  #amount-display {
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 1.05;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+  }
+  #amount-display.is-zero { color: #c5c8d0; }
+  #amount-eq { min-height: 0; color: var(--accent); font-size: 13px; font-variant-numeric: tabular-nums; }
+  #amount-eq:empty { display: none; }
+  #note-input {
+    width: 100%;
+    margin-top: 6px;
+    border: 0;
+    background: #f3f4f7;
+    border-radius: 10px;
+    min-height: 36px;
+    padding: 6px 12px;
+    font-size: 15px;
+  }
+  .chips { display: flex; gap: 8px; height: 30px; min-height: 30px; max-height: 30px; overflow-x: auto; align-items: center; margin-top: 6px; }
+  .cat-scroll { flex: 1 1 auto; min-height: 0; overflow: auto; -webkit-overflow-scrolling: touch; }
+  .chips button, .quick-dates button {
+    flex: none;
+    border: 0;
+    background: #f3f4f7;
+    border-radius: 999px;
+    min-height: 32px;
+    padding: 0 10px;
+    color: #3e4654;
+    font-size: 13px;
+  }
+  .sec-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 8px 0 2px;
+    color: var(--muted);
+    font-size: 13px;
+  }
+  .sec-label button { border: 0; background: transparent; color: var(--accent); min-height: 28px; padding: 0; }
+  .cats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px 0; }
+  .cat {
+    border: 0;
+    background: transparent;
+    padding: 3px 0 2px;
+    border-radius: 12px;
+  }
+  .cat-icon {
+    width: 36px;
+    height: 36px;
+    margin: 0 auto;
+    border-radius: 12px;
+    transition: transform 70ms ease;
+  }
+  .cat:active .cat-icon { transform: scale(0.9); }
+  .cat-icon svg { width: 18px; height: 18px; }
+  .cat-name {
+    display: block;
+    margin-top: 2px;
+    font-size: 12px;
+    color: #3e4654;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+  .cat.is-on .cat-icon { background: var(--accent) !important; color: #fff !important; }
+  .cat.is-on .cat-name { color: var(--accent); font-weight: 700; }
+  .cat-add .cat-icon {
+    background: #f3f4f7 !important;
+    color: var(--muted) !important;
+    font-size: 26px;
+    font-weight: 400;
+  }
+  .keypad-dock {
+    flex: none;
+    padding: 6px 10px calc(6px + env(safe-area-inset-bottom));
+    background: var(--key-well);
+  }
+  .keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .key {
+    height: 42px;
+    border: 0;
+    border-radius: 12px;
+    background: #fff;
+    font-size: 22px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    box-shadow: 0 1px 0 rgba(22, 24, 32, 0.04);
+  }
+  .key-op { color: var(--accent); font-weight: 700; }
+  .key-fn { color: #3e4654; font-size: 16px; font-weight: 650; font-weight: 600; }
+  .key { transition: transform 60ms ease, background 60ms ease; }
+  .key:active { background: #d5d8e0; transform: scale(0.96); }
+  .key-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 6px; }
+  .key-actions button { height: 42px; border-radius: 12px; font-size: 16px; font-weight: 700; }
+  #key-again, #key-delete {
+    border: 0;
+    background: #fff;
+    color: #3e4654;
+  }
+  #key-delete { color: var(--danger); }
+  #key-done { border: 0; background: var(--accent); color: #fff; }
+  .overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    background: rgba(20, 22, 28, 0.46);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+  }
+  .sheet {
+    width: min(520px, 100%);
+    max-height: min(88dvh, 760px);
+    overflow: auto;
+    background: #fff;
+    border-radius: 18px 18px 0 0;
+    padding: 14px 16px calc(16px + env(safe-area-inset-bottom));
+  }
+  .sheet h2 { font-size: 18px; }
+  .sheet-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .cal-head { display: flex; justify-content: space-between; align-items: center; margin: 8px 0; }
+  .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; }
+  .cal-grid span { color: var(--muted); font-size: 12px; padding: 4px 0; }
+  .cal-grid button {
+    height: 40px;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+  }
+  .cal-grid button.is-on { background: var(--accent); color: #fff; font-weight: 700; }
+  .cal-grid button.is-out { visibility: hidden; }
+  .quick-dates { display: flex; gap: 8px; margin: 8px 0 12px; }
+  .cat-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .rename-input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    background: #f3f4f7;
+    border-radius: 8px;
+    min-height: 40px;
+    padding: 0 10px;
+  }
+  .cat-row button {
+    width: 36px;
+    height: 36px;
+    border: 0;
+    border-radius: 8px;
+    background: #f3f4f7;
+  }
+  .cat-row .danger { width: auto; padding: 0 8px; color: var(--danger); background: transparent; }
+  .icon-pick-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+  .icon-pick {
+    width: 40px;
+    height: 40px;
+    border: 0;
+    border-radius: 12px;
+    background: #f3f4f7;
+  }
+  .icon-pick.is-on { box-shadow: 0 0 0 2px var(--accent); }
+  .add-line { display: flex; gap: 8px; margin-top: 12px; }
+  .add-line input {
+    flex: 1;
+    border: 0;
+    background: #f3f4f7;
+    border-radius: 10px;
+    min-height: 44px;
+    padding: 0 12px;
+  }
+  #add-cat-save, .confirm-actions button, #reset-corrupt {
+    min-height: 44px;
+    border: 0;
+    border-radius: 12px;
+    padding: 0 14px;
+    font-weight: 700;
+  }
+  #add-cat-save { background: var(--accent); color: #fff; }
+  .confirm-copy { margin: 8px 0 16px; overflow-wrap: anywhere; }
+  .confirm-actions { display: flex; gap: 8px; }
+  .confirm-actions button { flex: 1; }
+  #confirm-no { background: #f3f4f7; }
+  #confirm-yes { background: var(--accent); color: #fff; }
+  #confirm-yes.danger { background: var(--danger); }
+  .corrupt {
+    max-width: 480px;
+    margin: 12vh auto;
+    background: #fff;
+    border-radius: 16px;
+    padding: 20px;
+  }
+  #toast {
+    position: fixed;
+    z-index: 50;
+    left: 50%;
+    top: calc(12px + env(safe-area-inset-top));
+    transform: translateX(-50%);
+    max-width: calc(100% - 32px);
+    padding: 10px 14px;
+    border-radius: 999px;
+    background: #1b1e26;
+    color: #fff;
+    font-size: 14px;
+    pointer-events: none;
+  }
+  #toast[hidden] { display: none; }
+  .shake { animation: shake .35s ease; }
+  @keyframes shake {
+    25% { transform: translateX(-4px); }
+    75% { transform: translateX(4px); }
+  }
+  @media (min-width: 960px) {
+    body { overflow: hidden; height: 100dvh; }
+    .app { height: 100dvh; }
+    .workspace { display: grid; grid-template-columns: minmax(0, 1fr) 420px; flex: 1 1 auto; height: 0; min-height: 0; overflow: hidden; }
+    .stage { height: 100%; overflow: auto; padding: 12px 28px 28px; min-height: 0; }
+    .dock { display: none; }
+    #composer {
+      position: relative;
+      inset: auto;
+      top: auto !important;
+      height: 100%;
+      max-height: 100%;
+      min-height: 0;
+      overflow: hidden;
+      border-left: 1px solid var(--line);
+    }
+    .keypad-dock { flex-shrink: 0; }
+    #composer-back { display: none; }
+    .overlay { align-items: center; }
+    .sheet { border-radius: 18px; margin: 24px; }
+    #toast { top: 16px; }
+    .books { max-width: 360px; }
+    .summary { padding-top: 22px; }
+    #month-total { font-size: 36px; }
+  }
+  @media (max-height: 740px) {
+    .bookbar { padding-top: 4px; padding-bottom: 2px; }
+    .bookbar h1 { font-size: 18px; }
+    .books { margin-top: 6px; }
+    .books button { min-height: 34px; }
+    .composer-top { padding-top: 4px; padding-bottom: 4px; }
+    #amount-display { font-size: 26px; }
+    .amount-cat { min-height: 14px; }
+    #note-input { min-height: 32px; margin-top: 4px; padding: 4px 10px; }
+    .chips { height: 24px; min-height: 24px; max-height: 24px; margin-top: 2px; }
+    .sec-label { margin: 0; }
+    .sec-label button { min-height: 22px; }
+    .composer-body { padding: 2px 10px 0; }
+    .cat { padding: 0; }
+    .cat-icon { width: 30px; height: 30px; border-radius: 10px; }
+    .cat-name { margin-top: 1px; }
+    .key { height: 30px; font-size: 17px; }
+    .keys, .key-actions { gap: 4px; }
+    .key-actions { margin-top: 4px; }
+    .key-actions button { height: 32px; }
+    .keypad-dock { padding: 4px 8px calc(4px + env(safe-area-inset-bottom)); }
+  }
+  @media (max-width: 359px) {
+    #month-total { font-size: 24px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .shake { animation: none; }
+    .cat-icon, .key { transition: none; }
+  }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="overlay-root"></div>
+<input id="import-input" type="file" accept=".json,application/json,text/plain" hidden>
+<div id="toast" role="status" hidden></div>
+<script>
+'use strict';
+
+var KEY_V2 = '我的账本.v2';
+var KEY_V1 = '我的账本.v1';
+var BOOK_INCOME = '店铺收入';
+var BOOK_INCOME_LEGACY = '电扣收入';
+var BOOK_EXPENSE = '日常开销';
+var BOOK_SHOP_EXPENSE = '店铺支出';
+var ALL_BOOKS = [BOOK_SHOP_EXPENSE, BOOK_EXPENSE];
+
+var ICONS = {
+  meal: '<path d="M5 9h14v1.5a5.5 5.5 0 0 1-5.5 5.5h-3A5.5 5.5 0 0 1 5 10.5V9z"/><path d="M8 9V6.5M12 9V5M16 9V6.5"/>',
+  bus: '<rect x="4" y="5" width="16" height="11" rx="2"/><path d="M4 10h16M7 16v2M17 16v2"/><circle cx="8" cy="16" r="1.3" fill="currentColor" stroke="none"/><circle cx="16" cy="16" r="1.3" fill="currentColor" stroke="none"/>',
+  bag: '<path d="M8 10c0-2.4 1.6-4 4-4s4 1.6 4 4"/><rect x="5" y="10" width="14" height="10" rx="2"/>',
+  spark: '<path d="M9 7h6l.8 13H8.2L9 7z"/><path d="M10 7V4.8h4V7"/><path d="M9.2 4.8h5.6"/>',
+  house: '<path d="M4 11.2 12 4l8 7.2V20H4z"/><path d="M10 20v-5.5h4V20"/>',
+  snack: '<circle cx="12" cy="13" r="6.5"/><path d="M12 4.5v2"/><path d="M9.2 11.2h.01M12.2 9.6h.01M14.8 12h.01M10.4 14.6h.01"/>',
+  play: '<rect x="4" y="5" width="16" height="14" rx="3"/><path d="M10 9.2v5.6l5-2.8z" fill="currentColor" stroke="none"/>',
+  med: '<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/>',
+  phone: '<rect x="8" y="3" width="8" height="18" rx="2"/><path d="M11 18h2"/>',
+  book: '<path d="M12 6.2C10.3 4.8 7.6 4.4 4.5 5v13.6c3-.5 5.6-.1 7.5 1.2 1.9-1.3 4.5-1.7 7.5-1.2V5c-3.1-.6-5.8-.2-7.5 1.2z"/><path d="M12 6.2v13.6"/>',
+  gift: '<rect x="4" y="10" width="16" height="9" rx="1.4"/><path d="M12 10v9M4 14h16"/><path d="M12 10c-1.6-3.4-5-2.6-3.2 0M12 10c1.6-3.4 5-2.6 3.2 0"/>',
+  more: '<rect x="4" y="4" width="6.5" height="6.5" rx="1.6" fill="currentColor" stroke="none"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6" fill="currentColor" stroke="none"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6" fill="currentColor" stroke="none"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6" fill="currentColor" stroke="none"/>',
+  wallet: '<rect x="3" y="7" width="18" height="12" rx="2"/><path d="M3 11h18"/><circle cx="16" cy="14.5" r="1" fill="currentColor" stroke="none"/>',
+  award: '<path d="m12 3.4 2.4 5 5.5.6-4.1 3.7 1.2 5.4L12 15.4 7 18.1l1.2-5.4L4.1 9l5.5-.6z"/>',
+  receipt: '<path d="M7 3.5h10V20l-2.2-1.3L12.5 20 10 18.6 7.8 20 6 18.8V3.5z"/><path d="M9 8h6M9 12h6M9 16h3.5"/>',
+  trend: '<path d="M4 16.5 9 11l3.2 3L20 6.5"/><path d="M14 6.5h6v6"/>',
+  work: '<rect x="3" y="8" width="18" height="11" rx="2"/><path d="M9 8V6.2A1.8 1.8 0 0 1 10.8 4.4h2.4A1.8 1.8 0 0 1 15 6.2V8M3 13h18"/>'
+};
+
+var EXPENSE_PRESET = [
+  ['餐饮', 'meal', '#f0953a'],
+  ['交通', 'bus', '#3b82f6'],
+  ['购物', 'bag', '#ec4899'],
+  ['日用', 'spark', '#14b8a6'],
+  ['住房', 'house', '#8b5cf6'],
+  ['零食', 'snack', '#f59e0b'],
+  ['娱乐', 'play', '#f43f5e'],
+  ['医疗', 'med', '#ef4444'],
+  ['通讯', 'phone', '#0ea5e9'],
+  ['学习', 'book', '#6366f1'],
+  ['人情', 'gift', '#e11d48'],
+  ['其他', 'more', '#64748b']
+];
+var SHOP_EXPENSE_PRESET = [
+  ['进货', 'bag', '#ec4899'],
+  ['包装', 'gift', '#f59e0b'],
+  ['快递', 'bus', '#3b82f6'],
+  ['推广', 'trend', '#8b5cf6'],
+  ['平台费', 'receipt', '#0ea5e9'],
+  ['人工', 'work', '#14b8a6'],
+  ['房租', 'house', '#f0953a'],
+  ['售后', 'award', '#ef4444'],
+  ['其他', 'more', '#64748b']
+];
+var OLD_DAILY_NAMES = ['餐饮', '交通', '购物', '日用', '住房', '零食', '娱乐', '医疗', '通讯', '学习', '人情'];
+var INCOME_PRESET = [
+  ['工资', 'wallet', '#129463'],
+  ['奖金', 'award', '#f59e0b'],
+  ['报销', 'receipt', '#3b82f6'],
+  ['红包', 'gift', '#ef4444'],
+  ['理财', 'trend', '#8b5cf6'],
+  ['兼职', 'work', '#0ea5e9'],
+  ['其他', 'more', '#64748b']
+];
+
+var state = {
+  db: null,
+  month: '',
+  composer: blankComposer(),
+  overlay: null,
+  confirm: null,
+  pendingIcon: 'meal',
+  calMonth: '',
+  corrupt: false,
+  corruptRaw: '',
+  memoryOnly: false,
+  justMigrated: false,
+  droppedIncome: false,
+  addedShopExpense: false,
+  shopCatsUpgraded: false,
+  flashId: ''
+};
+
+function blankComposer() {
+  return { open: false, editingId: null, categoryId: null, amountRaw: '0', note: '', date: '' };
+}
+
+function newId(prefix) {
+  var rand = Math.random().toString(36).slice(2, 8);
+  return (prefix || 'id') + rand + Date.now().toString(36).slice(-4);
+}
+
+function todayISO() {
+  var dt = new Date();
+  return padDate(dt.getFullYear(), dt.getMonth() + 1, dt.getDate());
+}
+
+function padDate(year, month, day) {
+  return year + '-' + String(month).padStart(2, '0') + '-' + String(day).padStart(2, '0');
+}
+
+function shiftISO(iso, days) {
+  var parts = iso.split('-').map(Number);
+  var dt = new Date(parts[0], parts[1] - 1, parts[2]);
+  dt.setDate(dt.getDate() + days);
+  return padDate(dt.getFullYear(), dt.getMonth() + 1, dt.getDate());
+}
+
+function thisMonth() { return todayISO().slice(0, 7); }
+
+function isValidDate(value) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  var parts = value.split('-').map(Number);
+  var dt = new Date(Date.UTC(parts[0], parts[1] - 1, parts[2]));
+  return dt.getUTCFullYear() === parts[0] && dt.getUTCMonth() === parts[1] - 1 && dt.getUTCDate() === parts[2];
+}
+
+function isDesktop() {
+  return window.matchMedia('(min-width: 960px)').matches;
+}
+
+function esc(value) {
+  return String(value == null ? '' : value).replace(/[&<>"']/g, function (ch) {
+    return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch];
+  });
+}
+
+function iconSvg(name) {
+  return '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[name] || ICONS.more) + '</svg>';
+}
+
+function makeCategory(name, icon, color, order) {
+  return {
+    id: newId('c'),
+    name: name,
+    icon: ICONS[icon] ? icon : 'more',
+    color: color || '#64748b',
+    useCount: 0,
+    lastUsed: 0,
+    order: order
+  };
+}
+
+function presetCategories(preset) {
+  return preset.map(function (item, index) {
+    return makeCategory(item[0], item[1], item[2], index);
+  });
+}
+
+function emptyBook(kind) {
+  return {
+    kind: kind,
+    categories: presetCategories(kind === 'income' ? INCOME_PRESET : EXPENSE_PRESET),
+    recentNotes: [],
+    records: []
+  };
+}
+
+function emptyDB() {
+  var books = {};
+  books[BOOK_EXPENSE] = emptyBook('expense');
+  books[BOOK_SHOP_EXPENSE] = emptyBook('expense');
+  books[BOOK_SHOP_EXPENSE].categories = presetCategories(SHOP_EXPENSE_PRESET);
+  return { version: 2, active: BOOK_SHOP_EXPENSE, books: books };
+}
+
+function activeName() {
+  return state.db && state.db.active === BOOK_EXPENSE ? BOOK_EXPENSE : BOOK_SHOP_EXPENSE;
+}
+
+function activeBook() {
+  return state.db.books[activeName()];
+}
+
+function yuanToCents(value) {
+  var text;
+  if (typeof value === 'number') {
+    if (!Number.isFinite(value) || value <= 0) return null;
+    text = value.toFixed(2);
+  } else if (typeof value === 'string') {
+    text = value.trim().replace(/[，,\s¥￥元]/g, '').replace(/[．。]/g, '.');
+  } else return null;
+  if (!/^\d+(\.\d{1,2})?$/.test(text)) return null;
+  var pieces = text.split('.');
+  if (pieces[0].length > 8) return null;
+  var cents = Number(pieces[0]) * 100 + Number(((pieces[1] || '') + '00').slice(0, 2));
+  if (!Number.isSafeInteger(cents) || cents <= 0) return null;
+  return cents;
+}
+
+function centsToInput(cents) {
+  var yuan = Math.floor(cents / 100);
+  var fen = cents % 100;
+  if (!fen) return String(yuan);
+  return yuan + '.' + String(fen).padStart(2, '0');
+}
+
+function formatYuan(cents) {
+  var abs = Math.abs(cents);
+  var yuan = Math.floor(abs / 100).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  return '¥' + yuan + '.' + String(abs % 100).padStart(2, '0');
+}
+
+function formatSigned(cents, kind) {
+  if (!cents) return '¥0.00';
+  return (kind === 'income' ? '+' : '−') + formatYuan(cents);
+}
+
+function lastSegment(raw) {
+  var parts = String(raw).split(/[+×÷\-]/);
+  return parts[parts.length - 1];
+}
+
+function evalAmount(raw) {
+  var source = String(raw || '').replace(/×/g, '*').replace(/÷/g, '/');
+  if (/[+\-*/]$/.test(source)) source = source.slice(0, -1);
+  if (!source || !/^[\d.+\-*/]+$/.test(source)) return null;
+  if (/^[+\-*/]/.test(source)) return null;
+  if (source.indexOf('+') < 0 && source.indexOf('-') < 0 && source.indexOf('*') < 0 && source.indexOf('/') < 0) {
+    return yuanToCents(source);
+  }
+  var tokens = [];
+  var num = '';
+  for (var i = 0; i < source.length; i += 1) {
+    var ch = source.charAt(i);
+    if ('+-*/'.indexOf(ch) >= 0) {
+      if (!num) return null;
+      tokens.push(num);
+      tokens.push(ch);
+      num = '';
+    } else num += ch;
+  }
+  if (!num) return null;
+  tokens.push(num);
+  var stack = [];
+  for (var t = 0; t < tokens.length; t += 1) {
+    var tok = tokens[t];
+    if (tok === '*' || tok === '/') {
+      var prev = Number(stack.pop());
+      var next = Number(tokens[t + 1]);
+      t += 1;
+      if (!isFinite(prev) || !isFinite(next) || (tok === '/' && next === 0)) return null;
+      stack.push(String(tok === '*' ? prev * next : prev / next));
+    } else stack.push(tok);
+  }
+  var result = Number(stack[0]);
+  if (!isFinite(result)) return null;
+  for (var j = 1; j < stack.length; j += 2) {
+    var op = stack[j];
+    var right = Number(stack[j + 1]);
+    if (!isFinite(right)) return null;
+    if (op === '+') result += right;
+    else if (op === '-') result -= right;
+    else return null;
+  }
+  if (!(result > 0)) return null;
+  var cents = Math.round(result * 100);
+  if (!Number.isSafeInteger(cents) || cents <= 0 || cents > 9999999999) return null;
+  return cents;
+}
+
+function weekText(iso) {
+  var parts = iso.split('-').map(Number);
+  return '周' + '日一二三四五六'[new Date(parts[0], parts[1] - 1, parts[2]).getDay()];
+}
+
+function dayTitle(iso) {
+  var today = todayISO();
+  var parts = iso.split('-').map(Number);
+  var md = parts[1] + '月' + parts[2] + '日';
+  var week = weekText(iso);
+  if (iso === today) return '今天 · ' + md + ' ' + week;
+  if (iso === shiftISO(today, -1)) return '昨天 · ' + md + ' ' + week;
+  if (String(parts[0]) === today.slice(0, 4)) return md + ' ' + week;
+  return parts[0] + '年' + md + ' ' + week;
+}
+
+function dateButtonLabel(iso) {
+  var today = todayISO();
+  if (iso === today) return '今天';
+  if (iso === shiftISO(today, -1)) return '昨天';
+  if (iso === shiftISO(today, -2)) return '前天';
+  var parts = iso.split('-').map(Number);
+  return parts[1] + '月' + parts[2] + '日';
+}
+
+function findCat(book, id) {
+  var list = book.categories;
+  for (var i = 0; i < list.length; i += 1) if (list[i].id === id) return list[i];
+  return null;
+}
+
+function ensureUncategorized(book) {
+  var found = null;
+  book.categories.forEach(function (cat) { if (cat.name === '未分类') found = cat; });
+  if (found) return found;
+  var cat = makeCategory('未分类', 'more', '#64748b', 10000);
+  book.categories.push(cat);
+  return cat;
+}
+
+function orderedCats(book) {
+  return book.categories.slice().sort(function (a, b) {
+    if (a.order !== b.order) return a.order - b.order;
+    return a.name < b.name ? -1 : 1;
+  });
+}
+
+function frequentCats(book) {
+  return book.categories.filter(function (cat) { return cat.useCount > 0; }).sort(function (a, b) {
+    if (b.useCount !== a.useCount) return b.useCount - a.useCount;
+    return (b.lastUsed || 0) - (a.lastUsed || 0);
+  });
+}
+
+function lastUsedCat(book) {
+  var best = null;
+  book.categories.forEach(function (cat) {
+    if (cat.lastUsed && (!best || cat.lastUsed > best.lastUsed)) best = cat;
+  });
+  return best;
+}
+
+function catSignature(book) {
+  return orderedCats(book).map(function (cat) { return cat.id + ':' + cat.name + ':' + cat.icon; }).join('|');
+}
+
+function legacyRecord(rec, categoryId) {
+  if (!rec || typeof rec !== 'object') return null;
+  var cents = Number.isSafeInteger(rec.cents) && rec.cents > 0 ? rec.cents : yuanToCents(rec.amount);
+  if (!cents || !isValidDate(rec.date)) return null;
+  var year = Number(rec.date.slice(0, 4));
+  if (year < 1970 || year > 2100) return null;
+  var note = typeof rec.note === 'string' ? rec.note.slice(0, 500) : '';
+  return {
+    id: typeof rec.id === 'string' && rec.id && rec.id.length <= 80 ? rec.id : newId('r'),
+    date: rec.date,
+    cents: cents,
+    note: note,
+    categoryId: categoryId,
+    createdAt: typeof rec.createdAt === 'number' && isFinite(rec.createdAt) ? rec.createdAt : Date.now(),
+    updatedAt: typeof rec.updatedAt === 'number' && isFinite(rec.updatedAt) ? rec.updatedAt : Date.now()
+  };
+}
+
+function keepHiddenIncome(holder, db) {
+  if (!holder || typeof holder !== 'object' || Array.isArray(holder)) return;
+  var hidden;
+  if (Object.prototype.hasOwnProperty.call(holder, BOOK_INCOME)) hidden = holder[BOOK_INCOME];
+  else if (Object.prototype.hasOwnProperty.call(holder, BOOK_INCOME_LEGACY)) hidden = holder[BOOK_INCOME_LEGACY];
+  if (hidden !== undefined) Object.defineProperty(db, 'hiddenIncome', { value: hidden, enumerable: false, writable: true, configurable: true });
+}
+
+function migrateV1(data) {
+  if (!data || !data.templates) return null;
+  var db = emptyDB();
+  keepHiddenIncome(data.templates, db);
+  var names = [BOOK_EXPENSE, BOOK_SHOP_EXPENSE];
+  for (var n = 0; n < names.length; n += 1) {
+    var name = names[n];
+    var source = data.templates[name];
+    if (name === BOOK_SHOP_EXPENSE && !source) continue;
+    if (!source || !Array.isArray(source.records)) return null;
+    if (!source.records.length) continue;
+    var uncat = ensureUncategorized(db.books[name]);
+    for (var i = 0; i < source.records.length; i += 1) {
+      var rec = legacyRecord(source.records[i], uncat.id);
+      if (!rec) return null;
+      db.books[name].records.push(rec);
+    }
+  }
+  if (ALL_BOOKS.indexOf(data.active) >= 0) db.active = data.active;
+  return db;
+}
+
+function normalizeCategory(cat, index) {
+  if (!cat || typeof cat !== 'object') return null;
+  var name = typeof cat.name === 'string' ? cat.name.trim() : '';
+  if (!name || name.length > 12) return null;
+  return {
+    id: typeof cat.id === 'string' && cat.id ? cat.id.slice(0, 80) : newId('c'),
+    name: name,
+    icon: ICONS[cat.icon] ? cat.icon : 'more',
+    color: typeof cat.color === 'string' ? cat.color : '#64748b',
+    useCount: typeof cat.useCount === 'number' && cat.useCount > 0 ? Math.floor(cat.useCount) : 0,
+    lastUsed: typeof cat.lastUsed === 'number' && isFinite(cat.lastUsed) ? cat.lastUsed : 0,
+    order: typeof cat.order === 'number' && isFinite(cat.order) ? cat.order : index
+  };
+}
+
+function normalizeV2(data) {
+  if (!data || data.version !== 2 || !data.books) return null;
+  var db = emptyDB();
+  keepHiddenIncome(data.books, db);
+  if (db.hiddenIncome !== undefined || data.active === BOOK_INCOME || data.active === BOOK_INCOME_LEGACY) state.droppedIncome = true;
+  if (ALL_BOOKS.indexOf(data.active) >= 0) db.active = data.active;
+  var names = [BOOK_EXPENSE, BOOK_SHOP_EXPENSE];
+  for (var n = 0; n < names.length; n += 1) {
+    var name = names[n];
+    var source = data.books[name];
+    if (name === BOOK_SHOP_EXPENSE && !source) {
+      db.books[name].categories = presetCategories(SHOP_EXPENSE_PRESET);
+      state.addedShopExpense = true;
+      continue;
+    }
+    if (!source || !Array.isArray(source.categories) || !Array.isArray(source.records)) return null;
+    var cats = [];
+    var seenCat = Object.create(null);
+    for (var c = 0; c < source.categories.length; c += 1) {
+      var cat = normalizeCategory(source.categories[c], c);
+      if (!cat || seenCat[cat.id]) return null;
+      seenCat[cat.id] = cat;
+      cats.push(cat);
+    }
+    if (!cats.length) cats = presetCategories(name === BOOK_SHOP_EXPENSE ? SHOP_EXPENSE_PRESET : db.books[name].kind);
+    db.books[name].categories = cats;
+    if (Array.isArray(source.recentNotes)) {
+      db.books[name].recentNotes = source.recentNotes.filter(function (item) {
+        return typeof item === 'string' && item.trim();
+      }).slice(0, 8);
+    }
+    var seenRec = Object.create(null);
+    for (var i = 0; i < source.records.length; i += 1) {
+      var raw = source.records[i];
+      var cents = Number.isSafeInteger(raw && raw.cents) && raw.cents > 0 ? raw.cents : yuanToCents(raw && raw.amount);
+      if (!raw || !cents || !isValidDate(raw.date)) return null;
+      if (typeof raw.id !== 'string' || !raw.id || seenRec[raw.id]) return null;
+      seenRec[raw.id] = true;
+      var categoryId = raw.categoryId;
+      if (!seenCat[categoryId]) categoryId = ensureUncategorized(db.books[name]).id;
+      db.books[name].records.push({
+        id: raw.id,
+        date: raw.date,
+        cents: cents,
+        note: typeof raw.note === 'string' ? raw.note.slice(0, 500) : '',
+        categoryId: categoryId,
+        createdAt: typeof raw.createdAt === 'number' ? raw.createdAt : 0,
+        updatedAt: typeof raw.updatedAt === 'number' ? raw.updatedAt : 0
+      });
+    }
+  }
+  upgradeShopExpenseCategories(db.books[BOOK_SHOP_EXPENSE]);
+  return db;
+}
+
+function upgradeShopExpenseCategories(book) {
+  if (!book || !Array.isArray(book.categories)) return;
+  var shopNames = SHOP_EXPENSE_PRESET.map(function (item) { return item[0]; });
+  var hasShopCat = book.categories.some(function (cat) { return shopNames.indexOf(cat.name) >= 0 && cat.name !== '其他'; });
+  var hasOldDaily = book.categories.some(function (cat) { return OLD_DAILY_NAMES.indexOf(cat.name) >= 0; });
+  if (hasShopCat || !hasOldDaily) return;
+  if (!book.records.length) {
+    book.categories = presetCategories(SHOP_EXPENSE_PRESET);
+  } else {
+    var used = Object.create(null);
+    book.records.forEach(function (rec) { used[rec.categoryId] = true; });
+    book.categories = book.categories.filter(function (cat) {
+      return used[cat.id] || OLD_DAILY_NAMES.indexOf(cat.name) < 0;
+    });
+    var maxOrder = book.categories.reduce(function (max, cat) { return Math.max(max, cat.order); }, -1);
+    SHOP_EXPENSE_PRESET.forEach(function (item) {
+      var exists = book.categories.some(function (cat) { return cat.name === item[0]; });
+      if (exists) return;
+      maxOrder += 1;
+      book.categories.push(makeCategory(item[0], item[1], item[2], maxOrder));
+    });
+  }
+  state.shopCatsUpgraded = true;
+}
+
+function validateBackup(data) {
+  if (!data || typeof data !== 'object' || Array.isArray(data)) return { error: '这不是账本备份。' };
+  if (data.version === 2) {
+    var db = normalizeV2(data);
+    if (!db) return { error: '这份备份读不出来。店铺支出和日常开销需要都在。' };
+    return { db: db };
+  }
+  if (data.version === 1) {
+    var migrated = migrateV1(data);
+    if (!migrated) return { error: '这份旧备份读不出来。' };
+    return { db: migrated };
+  }
+  return { error: '不认识这个备份的版本。' };
+}
+
+function loadDB() {
+  var raw2 = null;
+  var raw1 = null;
+  try {
+    raw2 = localStorage.getItem(KEY_V2);
+    raw1 = localStorage.getItem(KEY_V1);
+  } catch (error) {
+    state.memoryOnly = true;
+    return emptyDB();
+  }
+  if (raw2) {
+    try {
+      var db = normalizeV2(JSON.parse(raw2));
+      if (db) return db;
+    } catch (error) {}
+    state.corrupt = true;
+    state.corruptRaw = raw2;
+    return emptyDB();
+  }
+  if (raw1) {
+    try {
+      var migrated = migrateV1(JSON.parse(raw1));
+      if (migrated) {
+        state.justMigrated = true;
+        return migrated;
+      }
+    } catch (error) {}
+    state.corrupt = true;
+    state.corruptRaw = raw1;
+    return emptyDB();
+  }
+  return emptyDB();
+}
+
+function save() {
+  if (state.corrupt) return false;
+  try {
+    var out = state.db;
+    if (state.db.hiddenIncome !== undefined) {
+      out = { version: state.db.version, active: state.db.active, books: {} };
+      Object.keys(state.db.books).forEach(function (key) { out.books[key] = state.db.books[key]; });
+      out.books[BOOK_INCOME] = state.db.hiddenIncome;
+    }
+    localStorage.setItem(KEY_V2, JSON.stringify(out));
+    state.memoryOnly = false;
+    return true;
+  } catch (error) {
+    state.memoryOnly = true;
+    return false;
+  }
+}
+
+function toast(text) {
+  var el = document.getElementById('toast');
+  el.textContent = text;
+  el.hidden = false;
+  clearTimeout(toast.timer);
+  toast.timer = setTimeout(function () { el.hidden = true; }, 2200);
+}
+
+function downloadText(filename, text, mime) {
+  var blob = new Blob([text], { type: mime || 'application/json;charset=utf-8' });
+  var url = URL.createObjectURL(blob);
+  var link = document.createElement('a');
+  link.href = url;
+  link.download = filename;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+}
+
+function buildBackup() {
+  var books = {};
+  ALL_BOOKS.forEach(function (name) {
+    var book = state.db.books[name];
+    books[name] = {
+      kind: book.kind,
+      categories: book.categories,
+      recentNotes: book.recentNotes,
+      records: book.records.map(function (rec) {
+        var cat = findCat(book, rec.categoryId);
+        return {
+          id: rec.id,
+          date: rec.date,
+          amount: centsToInput(rec.cents).indexOf('.') < 0 ? centsToInput(rec.cents) + '.00' : centsToInput(rec.cents),
+          note: rec.note,
+          category: cat ? cat.name : '未分类',
+          categoryId: rec.categoryId,
+          createdAt: rec.createdAt,
+          updatedAt: rec.updatedAt
+        };
+      })
+    };
+  });
+  return {
+    app: '我的账本',
+    version: 2,
+    exportedAt: new Date().toISOString(),
+    说明: '我的账本备份，包含店铺支出和日常开销，以及各自的分类。金额单位是元。',
+    active: state.db.active,
+    books: books
+  };
+}
+
+function catButton(cat, selected) {
+  return '<button type="button" class="cat' + (selected ? ' is-on' : '') + '" data-cat-id="' + esc(cat.id) + '" data-name="' + esc(cat.name) + '" aria-pressed="' + (selected ? 'true' : 'false') + '">' +
+    '<span class="cat-icon" style="color:' + esc(cat.color) + ';background:' + esc(cat.color) + '1f">' + iconSvg(cat.icon) + '</span>' +
+    '<span class="cat-name">' + esc(cat.name) + '</span></button>';
+}
+
+function appHTML() {
+  if (state.corrupt) {
+    return '<div class="corrupt"><h1>我的账本</h1><p class="confirm-copy">这台设备上的账读不出来。原始数据还留着，没有覆盖。</p>' +
+      '<div class="confirm-actions"><button type="button" id="download-corrupt">下载原始数据</button><button type="button" id="reset-corrupt">清空并重新开始</button></div></div>';
+  }
+  var book = activeBook();
+  var name = activeName();
+  var month = state.month || thisMonth();
+  var monthRecords = book.records.filter(function (rec) { return rec.date.indexOf(month) === 0; });
+  var monthCents = monthRecords.reduce(function (sum, rec) { return sum + rec.cents; }, 0);
+  var allCents = book.records.reduce(function (sum, rec) { return sum + rec.cents; }, 0);
+  var parts = month.split('-');
+  var viewingNow = month === thisMonth();
+  var caption = (viewingNow ? '本月' : (Number(parts[1]) + '月')) + (book.kind === 'income' ? '收入' : '支出') + ' · ' + monthRecords.length + ' 笔';
+  var groups = {};
+  var order = [];
+  monthRecords.slice().sort(function (a, b) {
+    if (a.date !== b.date) return a.date < b.date ? 1 : -1;
+    return (b.createdAt || 0) - (a.createdAt || 0);
+  }).forEach(function (rec) {
+    if (!groups[rec.date]) { groups[rec.date] = []; order.push(rec.date); }
+    groups[rec.date].push(rec);
+  });
+  var list = order.map(function (date) {
+    var rows = groups[date];
+    var sub = rows.reduce(function (sum, rec) { return sum + rec.cents; }, 0);
+    var bills = rows.map(function (rec) {
+      var cat = findCat(book, rec.categoryId) || { name: '未分类', icon: 'more', color: '#64748b' };
+      return '<button type="button" class="bill' + (state.flashId === rec.id ? ' shake' : '') + '" data-bill-id="' + esc(rec.id) + '" data-note="' + esc(rec.note) + '" data-cat-name="' + esc(cat.name) + '" data-cents="' + rec.cents + '">' +
+        '<span class="bill-icon" style="color:' + esc(cat.color) + ';background:' + esc(cat.color) + '1f">' + iconSvg(cat.icon) + '</span>' +
+        '<span class="bill-main"><span class="bill-cat">' + esc(cat.name) + '</span>' +
+        (rec.note ? '<span class="bill-note">' + esc(rec.note) + '</span>' : '') +
+        '</span><span class="bill-amt">' + formatSigned(rec.cents, book.kind) + '</span></button>';
+    }).join('');
+    return '<section class="day"><div class="day-head"><span>' + dayTitle(date) + '</span><span class="day-sum">小计 ' + formatSigned(sub, book.kind) + '</span></div>' + bills + '</section>';
+  }).join('');
+  if (!list) {
+    list = '<div class="empty" id="empty">' + (isDesktop() ? '这个月还没有账单。在右侧点分类，再用键盘输入金额。' : '这个月还没有账单。点下方「记一笔」。') + '</div>';
+  }
+  var selected = findCat(book, state.composer.categoryId);
+  var allHTML = orderedCats(book).map(function (cat) {
+    return catButton(cat, cat.id === state.composer.categoryId);
+  }).join('') + '<button type="button" class="cat cat-add" data-action="add-cat"><span class="cat-icon">+</span><span class="cat-name">添加</span></button>';
+  var editing = !!state.composer.editingId;
+  function keyButton(key, label, cls) {
+    return '<button type="button" class="' + cls + '" data-key="' + key + '" aria-label="' + (key === 'back' ? '删除一位' : label) + '">' + label + '</button>';
+  }
+  var keyHTML = [
+    keyButton('1', '1', 'key'), keyButton('2', '2', 'key'), keyButton('3', '3', 'key'), keyButton('back', '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M8 6h11a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H8l-5-6z"/><path d="m11 10 5 5M16 10l-5 5"/></svg>', 'key key-fn'),
+    keyButton('4', '4', 'key'), keyButton('5', '5', 'key'), keyButton('6', '6', 'key'), keyButton('+', '+', 'key key-op'),
+    keyButton('7', '7', 'key'), keyButton('8', '8', 'key'), keyButton('9', '9', 'key'), keyButton('-', '−', 'key key-op'),
+    keyButton('.', '.', 'key'), keyButton('0', '0', 'key'), keyButton('×', '×', 'key key-op'), keyButton('÷', '÷', 'key key-op')
+  ].join('');
+  return '<div class="app"><div class="bookbar">' +
+    '<header class="top"><h1>我的账本</h1><div class="top-actions"><button type="button" id="export-button">导出</button><button type="button" id="import-button">导入</button></div></header>' +
+    '<div class="books" role="tablist" aria-label="两个账本"><button type="button" id="book-shop-expense" role="tab" aria-selected="' + (name === BOOK_SHOP_EXPENSE ? 'true' : 'false') + '">店铺支出</button><button type="button" id="book-expense" role="tab" aria-selected="' + (name === BOOK_EXPENSE ? 'true' : 'false') + '">日常开销</button></div></div>' +
+    '<div class="workspace"><div class="stage">' +
+    '<section class="summary"><div><div class="month-nav"><button type="button" data-action="prev-month" aria-label="上个月">‹</button><span id="month-name">' + Number(parts[0]) + '年' + Number(parts[1]) + '月</span><button type="button" data-action="next-month" aria-label="下个月">›</button></div><p class="caption" id="month-caption">' + caption + '</p></div><div class="totals"><p id="month-total">' + formatSigned(monthCents, book.kind) + '</p><p id="all-total">累计 ' + formatSigned(allCents, book.kind) + '</p></div></section>' +
+    '<div id="record-list">' + list + '</div>' +
+    '<p class="foot-note">数据只在这台设备的浏览器里。换手机或电脑时，导出后再导入。两个账本不会混在一起。</p></div>' +
+    '<div class="dock"><button type="button" id="open-entry">记一笔</button></div>' +
+    '<section id="composer"' + (state.composer.open || isDesktop() ? '' : ' hidden') + '>' +
+    '<header class="composer-top"><button type="button" id="composer-back" aria-label="看账单">账单</button><h2 id="composer-title">' + (editing ? '修改' : '记入') + esc(name) + '</h2><button type="button" id="date-button">' + esc(dateButtonLabel(state.composer.date || todayISO())) + '</button></header>' +
+    '<div class="composer-body"><p class="amount-cat" id="amount-cat">' + (selected ? esc(selected.name) : '先选分类') + '</p><div class="amount-row"><span class="yen">¥</span><p id="amount-display">0.00</p></div><p id="amount-eq"></p>' +
+    '<input id="note-input" maxlength="500" placeholder="备注，可以不填" autocomplete="off">' +
+    '<div class="chips" id="chip-row"></div>' +
+    '<div class="sec-label"><span>分类</span><button type="button" data-action="manage-cats">管理</button></div><div class="cat-scroll"><div class="cats" id="cat-block">' + allHTML + '</div></div></div>' +
+    '<div class="keypad-dock"><div class="keys">' + keyHTML + '</div><div class="key-actions">' +
+    '<button type="button" id="key-again" data-key="again"' + (editing ? ' hidden' : '') + '>保存再记</button>' +
+    '<button type="button" id="key-delete" data-action="delete-bill"' + (editing ? '' : ' hidden') + '>删除</button>' +
+    '<button type="button" id="key-done" data-key="done">' + (editing ? '保存' : '完成') + '</button>' +
+    '</div></div></section></div>';
+}
+
+function manageHTML() {
+  var book = activeBook();
+  var rows = orderedCats(book).map(function (cat, index, list) {
+    return '<div class="cat-row"><span class="mini-icon" style="color:' + esc(cat.color) + ';background:' + esc(cat.color) + '1f">' + iconSvg(cat.icon) + '</span>' +
+      '<input class="rename-input" data-id="' + esc(cat.id) + '" value="' + esc(cat.name) + '" maxlength="12" aria-label="分类名称">' +
+      '<button type="button" data-action="cat-up" data-id="' + esc(cat.id) + '" aria-label="上移"' + (index === 0 ? ' disabled' : '') + '>↑</button>' +
+      '<button type="button" data-action="cat-down" data-id="' + esc(cat.id) + '" aria-label="下移"' + (index === list.length - 1 ? ' disabled' : '') + '>↓</button>' +
+      '<button type="button" class="danger" data-action="cat-del" data-id="' + esc(cat.id) + '">删除</button></div>';
+  }).join('');
+  var icons = Object.keys(ICONS).map(function (name) {
+    return '<button type="button" class="icon-pick' + (name === state.pendingIcon ? ' is-on' : '') + '" data-action="icon-pick" data-icon="' + name + '" aria-label="' + name + '">' + iconSvg(name) + '</button>';
+  }).join('');
+  return '<div class="overlay" data-action="overlay-dismiss"><div class="sheet" role="dialog" aria-labelledby="manage-title"><div class="sheet-head"><h2 id="manage-title">' + esc(activeName()) + '的分类</h2><button type="button" class="text-btn" data-action="close-overlay">完成</button></div>' +
+    rows + '<div class="add-line"><input id="new-cat-name" maxlength="12" placeholder="新分类，例如外卖"></div><div class="icon-pick-row">' + icons + '</div><button type="button" id="add-cat-save" data-action="add-cat-save">添加分类</button></div></div>';
+}
+
+function dateHTML() {
+  var current = state.composer.date || todayISO();
+  var cal = state.calMonth || current.slice(0, 7);
+  var parts = cal.split('-').map(Number);
+  var first = new Date(parts[0], parts[1] - 1, 1);
+  var lead = (first.getDay() + 6) % 7;
+  var days = new Date(parts[0], parts[1], 0).getDate();
+  var cells = [];
+  for (var i = 0; i < lead; i += 1) cells.push('<button type="button" class="is-out" tabindex="-1"></button>');
+  for (var day = 1; day <= days; day += 1) {
+    var iso = padDate(parts[0], parts[1], day);
+    cells.push('<button type="button" data-action="pick-day" data-date="' + iso + '" class="' + (iso === current ? 'is-on' : '') + '">' + day + '</button>');
+  }
+  return '<div class="overlay" data-action="overlay-dismiss"><div class="sheet" role="dialog" aria-label="选择日期"><div class="sheet-head"><h2>选择日期</h2><button type="button" class="text-btn" data-action="close-overlay">关闭</button></div>' +
+    '<div class="quick-dates"><button type="button" data-action="pick-day" data-date="' + todayISO() + '">今天</button><button type="button" data-action="pick-day" data-date="' + shiftISO(todayISO(), -1) + '">昨天</button><button type="button" data-action="pick-day" data-date="' + shiftISO(todayISO(), -2) + '">前天</button></div>' +
+    '<div class="cal-head"><button type="button" data-action="cal-prev" aria-label="上个月">‹</button><strong>' + parts[0] + '年' + parts[1] + '月</strong><button type="button" data-action="cal-next" aria-label="下个月">›</button></div>' +
+    '<div class="cal-grid"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span>' + cells.join('') + '</div></div></div>';
+}
+
+function confirmHTML() {
+  var box = state.confirm || { title: '', body: '', yes: '确定', danger: false };
+  return '<div class="overlay"><div class="sheet" role="dialog" aria-labelledby="confirm-title"><h2 id="confirm-title">' + esc(box.title) + '</h2><p class="confirm-copy">' + esc(box.body) + '</p><div class="confirm-actions"><button type="button" id="confirm-no" data-action="confirm-no">' + (box.yes ? '取消' : '知道了') + '</button>' +
+    (box.yes ? '<button type="button" id="confirm-yes" class="' + (box.danger ? 'danger' : '') + '" data-action="confirm-yes">' + esc(box.yes) + '</button>' : '') +
+    '</div></div></div>';
+}
+
+function paintOverlay() {
+  var root = document.getElementById('overlay-root');
+  if (!root) return;
+  if (state.overlay === 'manage') root.innerHTML = manageHTML();
+  else if (state.overlay === 'date') root.innerHTML = dateHTML();
+  else if (state.overlay === 'confirm') root.innerHTML = confirmHTML();
+  else root.innerHTML = '';
+}
+
+function applyTheme() {
+  document.documentElement.setAttribute('data-book', state.corrupt ? 'income' : activeBook().kind);
+  var theme = document.querySelector('meta[name="theme-color"]');
+  if (theme) theme.setAttribute('content', !state.corrupt && activeBook().kind === 'expense' ? '#ef4d4d' : '#129463');
+  document.title = state.corrupt ? '我的账本' : (activeName() + ' · 我的账本');
+}
+
+function paintChips() {
+  var row = document.getElementById('chip-row');
+  if (!row || state.corrupt) return;
+  var html = activeBook().recentNotes.map(function (note) {
+    return '<button type="button" data-chip="' + esc(note) + '">' + esc(note) + '</button>';
+  }).join('');
+  if (row.getAttribute('data-sig') !== html) {
+    row.innerHTML = html;
+    row.setAttribute('data-sig', html);
+  }
+}
+
+function paintCats() {
+  var block = document.getElementById('cat-block');
+  if (!block || state.corrupt) return;
+  var sig = activeName() + '|' + catSignature(activeBook());
+  if (block.getAttribute('data-sig') !== sig) {
+    block.innerHTML = orderedCats(activeBook()).map(function (cat) {
+      return catButton(cat, cat.id === state.composer.categoryId);
+    }).join('') + '<button type="button" class="cat cat-add" data-action="add-cat"><span class="cat-icon">+</span><span class="cat-name">添加</span></button>';
+    block.setAttribute('data-sig', sig);
+  }
+  var selected = state.composer.categoryId;
+  block.querySelectorAll('.cat[data-cat-id]').forEach(function (button) {
+    var on = button.getAttribute('data-cat-id') === selected;
+    button.classList.toggle('is-on', on);
+    button.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+}
+
+function paintActions() {
+  var editing = !!state.composer.editingId;
+  var again = document.getElementById('key-again');
+  var del = document.getElementById('key-delete');
+  var done = document.getElementById('key-done');
+  if (again) again.hidden = editing;
+  if (del) del.hidden = !editing;
+  if (done) done.textContent = editing ? '保存' : '完成';
+  var title = document.getElementById('composer-title');
+  if (title) title.textContent = (editing ? '修改' : '记入') + activeName();
+  var dateButton = document.getElementById('date-button');
+  if (dateButton) dateButton.textContent = dateButtonLabel(state.composer.date || todayISO());
+  var expense = document.getElementById('book-expense');
+  if (expense) expense.setAttribute('aria-selected', activeName() === BOOK_EXPENSE ? 'true' : 'false');
+  var shopExpense = document.getElementById('book-shop-expense');
+  if (shopExpense) shopExpense.setAttribute('aria-selected', activeName() === BOOK_SHOP_EXPENSE ? 'true' : 'false');
+}
+
+function syncViewport() {
+  var composer = document.getElementById('composer');
+  if (!composer || state.corrupt) return;
+  if (isDesktop()) {
+    composer.style.top = '';
+    composer.style.height = '';
+    return;
+  }
+  var bar = document.querySelector('.bookbar');
+  var barH = bar ? bar.offsetHeight : 0;
+  var vv = window.visualViewport;
+  var top = (vv ? vv.offsetTop : 0) + barH;
+  var height = (vv ? vv.height : window.innerHeight) - barH;
+  composer.style.top = top + 'px';
+  composer.style.height = Math.max(240, height) + 'px';
+}
+
+function bindNoteFocus() {
+  var note = document.getElementById('note-input');
+  var composer = document.getElementById('composer');
+  if (!note || !composer || note.dataset.bound) return;
+  note.dataset.bound = '1';
+  note.addEventListener('focus', function () { composer.classList.add('is-typing-note'); syncViewport(); });
+  note.addEventListener('blur', function () { composer.classList.remove('is-typing-note'); syncViewport(); });
+}
+
+function render() {
+  applyTheme();
+  var app = document.getElementById('app');
+  if (state.corrupt || !document.getElementById('composer')) {
+    app.innerHTML = appHTML();
+    bindNoteFocus();
+  } else {
+    var fresh = appHTML();
+    var list = fresh.match(/<div id="record-list">([\s\S]*?)<\/div><p class="foot-note">/);
+    var recordList = document.getElementById('record-list');
+    if (list && recordList) recordList.innerHTML = list[1];
+    var caption = document.getElementById('month-caption');
+    var cap = fresh.match(/id="month-caption">([^<]*)</);
+    if (caption && cap) caption.textContent = cap[1];
+    var monthName = document.getElementById('month-name');
+    var monthText = fresh.match(/id="month-name">([^<]*)</);
+    if (monthName && monthText) monthName.textContent = monthText[1];
+    var monthTotal = document.getElementById('month-total');
+    var monthVal = fresh.match(/id="month-total">([^<]*)</);
+    if (monthTotal && monthVal) monthTotal.textContent = monthVal[1];
+    var allTotal = document.getElementById('all-total');
+    var allVal = fresh.match(/id="all-total">([^<]*)</);
+    if (allTotal && allVal) allTotal.textContent = allVal[1];
+  }
+  var composer = document.getElementById('composer');
+  if (composer) composer.hidden = !(isDesktop() || state.composer.open);
+  var note = document.getElementById('note-input');
+  if (note && document.activeElement !== note) note.value = state.composer.note || '';
+  paintChips();
+  paintCats();
+  paintActions();
+  paintAmount();
+  paintOverlay();
+  syncViewport();
+  state.flashId = '';
+}
+
+function paintAmount() {
+  var el = document.getElementById('amount-display');
+  if (!el) return;
+  var raw = state.composer.amountRaw || '0';
+  var hasOp = /[+×÷\-]/.test(raw);
+  if (!hasOp) {
+    if (raw === '0') {
+      el.textContent = '0.00';
+      el.classList.add('is-zero');
+    } else {
+      var bits = raw.split('.');
+      bits[0] = bits[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+      el.textContent = bits.join('.');
+      el.classList.remove('is-zero');
+    }
+  } else {
+    el.textContent = raw;
+    el.classList.remove('is-zero');
+  }
+  var eq = document.getElementById('amount-eq');
+  if (eq) {
+    var cents = hasOp ? evalAmount(raw) : null;
+    eq.textContent = cents ? ('= ' + formatYuan(cents)) : '';
+  }
+  var catLabel = document.getElementById('amount-cat');
+  if (catLabel) {
+    var cat = findCat(activeBook(), state.composer.categoryId);
+    catLabel.textContent = cat ? cat.name : '先选分类';
+  }
+}
+
+function resetComposer(open) {
+  var last = lastUsedCat(activeBook());
+  state.composer = {
+    open: open,
+    editingId: null,
+    categoryId: last ? last.id : null,
+    amountRaw: '0',
+    note: '',
+    date: todayISO()
+  };
+}
+
+function rememberNote(book, note) {
+  if (!note) return;
+  var list = book.recentNotes.filter(function (item) { return item !== note; });
+  list.unshift(note);
+  book.recentNotes = list.slice(0, 8);
+}
+
+function commitEntry(mode) {
+  var book = activeBook();
+  if (!state.composer.categoryId || !findCat(book, state.composer.categoryId)) {
+    var block = document.getElementById('cat-block');
+    if (block) {
+      block.classList.remove('shake');
+      void block.offsetWidth;
+      block.classList.add('shake');
+    }
+    toast('先点一个分类');
+    return;
+  }
+  var cents = evalAmount(state.composer.amountRaw);
+  if (!cents) {
+    toast('请输入大于 0 的金额');
+    return;
+  }
+  var date = state.composer.date || todayISO();
+  if (!isValidDate(date)) {
+    toast('日期无效');
+    return;
+  }
+  var note = (state.composer.note || '').trim().slice(0, 500);
+  var now = Date.now();
+  var editing = state.composer.editingId;
+  if (editing) {
+    var current = null;
+    book.records.forEach(function (rec) { if (rec.id === editing) current = rec; });
+    if (!current) { toast('找不到这笔账'); return; }
+    current.date = date;
+    current.cents = cents;
+    current.note = note;
+    current.categoryId = state.composer.categoryId;
+    current.updatedAt = now;
+    state.flashId = current.id;
+  } else {
+    var created = {
+      id: newId('r'),
+      date: date,
+      cents: cents,
+      note: note,
+      categoryId: state.composer.categoryId,
+      createdAt: now,
+      updatedAt: now
+    };
+    book.records.push(created);
+    state.flashId = created.id;
+  }
+  var cat = findCat(book, state.composer.categoryId);
+  if (cat) {
+    cat.useCount += 1;
+    cat.lastUsed = now;
+  }
+  rememberNote(book, note);
+  state.month = date.slice(0, 7);
+  var ok = save();
+  var wasEdit = !!editing;
+  state.composer.editingId = null;
+  state.composer.amountRaw = '0';
+  state.composer.note = '';
+  state.composer.open = !(wasEdit && mode !== 'again' && !isDesktop());
+  var noteEl = document.getElementById('note-input');
+  if (noteEl) noteEl.value = '';
+  releaseNote();
+  render();
+  if (!ok) toast('页面上已记下，但这台浏览器没能保存');
+  else toast(editing ? '已修改' : '已记下');
+}
+
+function onDigit(digit) {
+  var raw = state.composer.amountRaw || '0';
+  if (raw === '0' && digit !== '.') raw = '';
+  var seg = lastSegment(raw);
+  if (digit === '.') {
+    if (seg.indexOf('.') >= 0) return;
+    raw += seg ? '.' : '0.';
+  } else {
+    if (seg.indexOf('.') >= 0 && seg.split('.')[1].length >= 2) return;
+    if (seg.replace('.', '').length >= 8) return;
+    if (seg === '0') raw = raw.slice(0, -1);
+    raw += digit;
+  }
+  state.composer.amountRaw = raw || '0';
+  paintAmount();
+}
+
+function onOperator(op) {
+  var raw = state.composer.amountRaw || '0';
+  if (raw === '0') return;
+  if (/[+×÷\-]$/.test(raw)) raw = raw.slice(0, -1);
+  else if (raw.charAt(raw.length - 1) === '.') raw = raw.slice(0, -1);
+  state.composer.amountRaw = raw + op;
+  paintAmount();
+}
+
+function onBackspace() {
+  var raw = state.composer.amountRaw || '0';
+  raw = raw.length <= 1 ? '0' : raw.slice(0, -1);
+  state.composer.amountRaw = raw || '0';
+  paintAmount();
+}
+
+function releaseNote() {
+  var noteEl = document.getElementById('note-input');
+  var composer = document.getElementById('composer');
+  if (noteEl && document.activeElement === noteEl) noteEl.blur();
+  if (composer) composer.classList.remove('is-typing-note');
+}
+
+function selectCat(id) {
+  releaseNote();
+  state.composer.categoryId = id;
+  document.querySelectorAll('.cat[data-cat-id]').forEach(function (button) {
+    var on = button.getAttribute('data-cat-id') === id;
+    button.classList.toggle('is-on', on);
+    button.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  paintAmount();
+}
+
+function shiftMonth(delta) {
+  var parts = (state.month || thisMonth()).split('-').map(Number);
+  var dt = new Date(parts[0], parts[1] - 1 + delta, 1);
+  var year = dt.getFullYear();
+  if (year < 1970 || year > 2100) return;
+  state.month = padDate(year, dt.getMonth() + 1, 1).slice(0, 7);
+  render();
+}
+
+function ask(options) {
+  options.back = state.overlay && state.overlay !== 'confirm' ? state.overlay : null;
+  state.confirm = options;
+  state.overlay = 'confirm';
+  paintOverlay();
+}
+
+function closeConfirm(accepted) {
+  var box = state.confirm;
+  state.confirm = null;
+  state.overlay = box && box.back ? box.back : null;
+  if (accepted && box && box.onYes) box.onYes();
+  render();
+}
+
+function deleteRecord(id) {
+  var book = activeBook();
+  book.records = book.records.filter(function (rec) { return rec.id !== id; });
+  save();
+  state.composer.editingId = null;
+  state.composer.amountRaw = '0';
+  state.composer.note = '';
+  state.composer.open = isDesktop();
+  toast('已删除');
+}
+
+function renameCategory(id, name) {
+  var book = activeBook();
+  var next = name.trim();
+  if (!next || next.length > 12) { toast('分类名要在 1 到 12 个字'); render(); return; }
+  var duplicated = book.categories.some(function (cat) { return cat.id !== id && cat.name === next; });
+  if (duplicated) { toast('已经有这个分类'); render(); return; }
+  book.categories.forEach(function (cat) { if (cat.id === id) cat.name = next; });
+  save();
+  render();
+}
+
+function moveCategory(id, delta) {
+  var book = activeBook();
+  var list = orderedCats(book);
+  var index = -1;
+  list.forEach(function (cat, i) { if (cat.id === id) index = i; });
+  var target = index + delta;
+  if (index < 0 || target < 0 || target >= list.length) return;
+  var moved = list.splice(index, 1)[0];
+  list.splice(target, 0, moved);
+  list.forEach(function (cat, i) { cat.order = i; });
+  save();
+  render();
+}
+
+function deleteCategory(id) {
+  var book = activeBook();
+  if (book.categories.length <= 1) { toast('至少留一个分类'); return; }
+  var cat = findCat(book, id);
+  if (!cat) return;
+  var used = book.records.some(function (rec) { return rec.categoryId === id; });
+  if (cat.name === '未分类' && used) { toast('还有账单在用「未分类」'); return; }
+  ask({
+    title: '删除分类「' + cat.name + '」？',
+    body: used ? '这个分类下的账单会改到「未分类」。' : '分类会从快捷项里去掉。',
+    yes: '删除',
+    danger: true,
+    back: 'manage',
+    onYes: function () {
+      if (used) {
+        var uncat = ensureUncategorized(book);
+        book.records.forEach(function (rec) { if (rec.categoryId === id) rec.categoryId = uncat.id; });
+      }
+      book.categories = book.categories.filter(function (item) { return item.id !== id; });
+      if (state.composer.categoryId === id) state.composer.categoryId = null;
+      save();
+      toast(used ? '已转到「未分类」' : '已删除分类');
+    }
+  });
+}
+
+function addCategory() {
+  var input = document.getElementById('new-cat-name');
+  var name = input ? input.value.trim() : '';
+  if (!name || name.length > 12) { toast('先写分类名，最多 12 个字'); return; }
+  var book = activeBook();
+  if (book.categories.some(function (cat) { return cat.name === name; })) { toast('已经有这个分类'); return; }
+  var order = book.categories.reduce(function (max, cat) { return Math.max(max, cat.order); }, 0) + 1;
+  var cat = makeCategory(name, state.pendingIcon, '#129463', order);
+  var palette = ['#f0953a', '#3b82f6', '#ec4899', '#14b8a6', '#8b5cf6', '#ef4444', '#0ea5e9', '#129463'];
+  cat.color = palette[book.categories.length % palette.length];
+  book.categories.push(cat);
+  state.composer.categoryId = cat.id;
+  save();
+  toast('已加上「' + name + '」');
+  render();
+}
+
+function openDate() {
+  state.calMonth = (state.composer.date || todayISO()).slice(0, 7);
+  state.overlay = 'date';
+  paintOverlay();
+}
+
+function exportBackup() {
+  var now = new Date();
+  var stamp = todayISO() + '-' + String(now.getHours()).padStart(2, '0') + String(now.getMinutes()).padStart(2, '0') + String(now.getSeconds()).padStart(2, '0');
+  downloadText('我的账本-' + stamp + '.json', JSON.stringify(buildBackup(), null, 2));
+  toast('已导出，两个账本都在里面');
+}
+
+function startImport(file) {
+  var reader = new FileReader();
+  reader.onerror = function () { ask({ title: '没能导入', body: '读不到这个文件。', yes: '' }); };
+  reader.onload = function () {
+    var data;
+    try { data = JSON.parse(String(reader.result).replace(/^\uFEFF/, '')); }
+    catch (error) { ask({ title: '没能导入', body: '这不是有效的备份文件。', yes: '' }); return; }
+    var result = validateBackup(data);
+    if (result.error) { ask({ title: '没能导入', body: result.error, yes: '' }); return; }
+    var expenseCount = result.db.books[BOOK_EXPENSE].records.length;
+    ask({
+      title: '用备份替换这台设备上的账？',
+      body: '店铺支出 ' + result.db.books[BOOK_SHOP_EXPENSE].records.length + ' 笔，日常开销 ' + expenseCount + ' 笔。两本现在的记录和分类都会被替换。',
+      yes: '替换导入',
+      danger: true,
+      onYes: function () {
+        var active = state.db.active;
+        state.db = result.db;
+        if (ALL_BOOKS.indexOf(active) >= 0) state.db.active = active;
+        state.month = thisMonth();
+        resetComposer(isDesktop());
+        save();
+        toast('已导入');
+      }
+    });
+  };
+  reader.readAsText(file, 'utf-8');
+}
+
+function onKey(key) {
+  if ('0123456789.'.indexOf(key) >= 0) onDigit(key);
+  else if (key === 'back') onBackspace();
+  else if (key === '+' || key === '-' || key === '×' || key === '÷') onOperator(key);
+  else if (key === 'done') commitEntry('done');
+  else if (key === 'again' && !state.composer.editingId) commitEntry('again');
+}
+
+function handleClick(event) {
+  var actionEl = event.target.closest('[data-action]');
+  var action = actionEl ? actionEl.getAttribute('data-action') : '';
+  if (action === 'overlay-dismiss' && event.target === actionEl) {
+    state.overlay = null;
+    paintOverlay();
+    return;
+  }
+  if (action === 'close-overlay') { state.overlay = null; paintOverlay(); return; }
+  if (action === 'confirm-no') { closeConfirm(false); return; }
+  if (action === 'confirm-yes') { closeConfirm(true); return; }
+  if (action === 'icon-pick') {
+    state.pendingIcon = actionEl.getAttribute('data-icon');
+    document.querySelectorAll('.icon-pick').forEach(function (button) {
+      button.classList.toggle('is-on', button === actionEl);
+    });
+    return;
+  }
+  if (action === 'add-cat-save') { addCategory(); return; }
+  if (action === 'manage-cats' || action === 'add-cat') {
+    state.pendingIcon = 'meal';
+    state.overlay = 'manage';
+    paintOverlay();
+    return;
+  }
+  if (action === 'cat-up' || action === 'cat-down') {
+    moveCategory(actionEl.getAttribute('data-id'), action === 'cat-up' ? -1 : 1);
+    return;
+  }
+  if (action === 'cat-del') { deleteCategory(actionEl.getAttribute('data-id')); return; }
+  if (action === 'prev-month') { shiftMonth(-1); return; }
+  if (action === 'next-month') { shiftMonth(1); return; }
+  if (action === 'pick-day') {
+    var iso = actionEl.getAttribute('data-date');
+    if (iso && isValidDate(iso)) {
+      state.composer.date = iso;
+      state.overlay = null;
+      var button = document.getElementById('date-button');
+      if (button) button.textContent = dateButtonLabel(iso);
+      paintOverlay();
+    }
+    return;
+  }
+  if (action === 'cal-prev' || action === 'cal-next') {
+    var parts = (state.calMonth || thisMonth()).split('-').map(Number);
+    var dt = new Date(parts[0], parts[1] - 1 + (action === 'cal-next' ? 1 : -1), 1);
+    state.calMonth = padDate(dt.getFullYear(), dt.getMonth() + 1, 1).slice(0, 7);
+    paintOverlay();
+    return;
+  }
+  if (action === 'delete-bill' && state.composer.editingId) {
+    var editingId = state.composer.editingId;
+    var book = activeBook();
+    var rec = null;
+    book.records.forEach(function (item) { if (item.id === editingId) rec = item; });
+    ask({
+      title: '删除这笔账？',
+      body: rec ? (rec.date + '  ' + formatSigned(rec.cents, book.kind) + (rec.note ? '  ' + rec.note : '')) : '删掉之后不能撤销。',
+      yes: '删除',
+      danger: true,
+      onYes: function () { deleteRecord(editingId); }
+    });
+    return;
+  }
+  var keyEl = event.target.closest('[data-key]');
+  if (keyEl) { onKey(keyEl.getAttribute('data-key')); return; }
+  var catEl = event.target.closest('[data-cat-id]');
+  if (catEl) { selectCat(catEl.getAttribute('data-cat-id')); return; }
+  var chip = event.target.closest('[data-chip]');
+  if (chip) {
+    state.composer.note = chip.getAttribute('data-chip');
+    var noteInput = document.getElementById('note-input');
+    if (noteInput) noteInput.value = state.composer.note;
+    return;
+  }
+  var bill = event.target.closest('[data-bill-id]');
+  if (bill) {
+    var id = bill.getAttribute('data-bill-id');
+    var found = null;
+    activeBook().records.forEach(function (item) { if (item.id === id) found = item; });
+    if (!found) return;
+    state.composer = {
+      open: true,
+      editingId: found.id,
+      categoryId: found.categoryId,
+      amountRaw: centsToInput(found.cents),
+      note: found.note,
+      date: found.date
+    };
+    render();
+    return;
+  }
+  if (event.target.closest('#open-entry')) {
+    resetComposer(true);
+    state.composer.open = true;
+    render();
+    return;
+  }
+  if (event.target.closest('#composer-back')) {
+    state.composer.open = false;
+    state.composer.editingId = null;
+    render();
+    return;
+  }
+  if (event.target.closest('#date-button')) { openDate(); return; }
+  if (event.target.closest('#book-shop-expense')) {
+    if (activeName() !== BOOK_SHOP_EXPENSE) {
+      var keepShopExpense = state.composer.open || isDesktop();
+      state.db.active = BOOK_SHOP_EXPENSE;
+      state.month = thisMonth();
+      resetComposer(keepShopExpense);
+      save();
+      render();
+    }
+    return;
+  }
+  if (event.target.closest('#book-expense')) {
+    if (activeName() !== BOOK_EXPENSE) {
+      var keepExpense = state.composer.open || isDesktop();
+      state.db.active = BOOK_EXPENSE;
+      state.month = thisMonth();
+      resetComposer(keepExpense);
+      save();
+      render();
+    }
+    return;
+  }
+  if (event.target.closest('#export-button')) { exportBackup(); return; }
+  if (event.target.closest('#import-button')) { document.getElementById('import-input').click(); return; }
+  if (event.target.closest('#download-corrupt')) {
+    downloadText('账本-未能读取.txt', state.corruptRaw, 'text/plain;charset=utf-8');
+    return;
+  }
+  if (event.target.closest('#reset-corrupt')) {
+    ask({
+      title: '清空并重新开始？',
+      body: '读不出来的原始数据会被删掉。如果还没下载，请先下载。',
+      yes: '清空',
+      danger: true,
+      onYes: function () {
+        state.corrupt = false;
+        state.corruptRaw = '';
+        state.db = emptyDB();
+        try { localStorage.removeItem(KEY_V2); localStorage.removeItem(KEY_V1); } catch (error) {}
+        save();
+        toast('已重新开始');
+      }
+    });
+  }
+}
+
+function handleInput(event) {
+  if (event.target.id === 'note-input') state.composer.note = event.target.value;
+}
+
+function handleChange(event) {
+  if (event.target.classList && event.target.classList.contains('rename-input')) {
+    renameCategory(event.target.getAttribute('data-id'), event.target.value);
+  }
+}
+
+function handleKeydown(event) {
+  if (state.overlay) {
+    if (event.key === 'Escape') { state.overlay = null; paintOverlay(); }
+    return;
+  }
+  if (!isDesktop() && !state.composer.open) return;
+  if (event.target.closest && event.target.closest('input, textarea')) return;
+  if (/^[0-9]$/.test(event.key) || event.key === '.') { onKey(event.key); event.preventDefault(); }
+  else if (event.key === 'Backspace') { onKey('back'); event.preventDefault(); }
+  else if (event.key === 'Enter') { onKey('done'); event.preventDefault(); }
+  else if (event.key === '+' || event.key === '-' || event.key === '*' || event.key === '/') {
+    onKey(event.key === '*' ? '×' : event.key === '/' ? '÷' : event.key);
+    event.preventDefault();
+  } else if (event.key === 'Escape' && !isDesktop()) {
+    state.composer.open = false;
+    render();
+  }
+}
+
+function init() {
+  state.month = thisMonth();
+  state.db = loadDB();
+  if (!state.corrupt && (state.justMigrated || state.droppedIncome || state.addedShopExpense || state.shopCatsUpgraded)) save();
+  if (!state.composer.date) state.composer.date = todayISO();
+  if (!state.corrupt) resetComposer(true);
+  document.addEventListener('click', handleClick);
+  document.addEventListener('input', handleInput);
+  document.addEventListener('change', handleChange);
+  document.addEventListener('keydown', handleKeydown);
+  document.getElementById('import-input').addEventListener('change', function () {
+    var input = document.getElementById('import-input');
+    var file = input.files && input.files[0];
+    input.value = '';
+    if (file) startImport(file);
+  });
+  window.addEventListener('resize', function () {
+    var composer = document.getElementById('composer');
+    if (!composer || state.corrupt) return;
+    composer.hidden = !(isDesktop() || state.composer.open);
+    syncViewport();
+  });
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', syncViewport);
+    window.visualViewport.addEventListener('scroll', syncViewport);
+  }
+  render();
+  if (state.justMigrated) toast('原来的账已经迁过来了');
+}
+
+init();
+</script>
+</body>
+</html>
